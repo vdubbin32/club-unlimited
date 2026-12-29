@@ -1,4 +1,623 @@
-<script>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lock $59/mo — Unlimited Motivated Seller Leads</title>
+  <style>
+    :root {
+      --orange: #f59e0b;
+      --orange-dark: #d97706;
+      --black: #0f0f0f;
+      --gray-900: #111827;
+      --gray-700: #374151;
+      --gray-500: #6b7280;
+      --gray-200: #e5e7eb;
+      --gray-100: #f3f4f6;
+      --white: #ffffff;
+      --green: #10b981;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: var(--gray-900);
+      background: var(--white);
+      line-height: 1.5;
+    }
+
+    .urgency-bar {
+      background: var(--black);
+      color: var(--white);
+      text-align: center;
+      padding: 10px 16px;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .urgency-bar .timer {
+      background: var(--orange);
+      color: var(--black);
+      font-weight: 700;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 13px;
+    }
+
+    .urgency-bar a {
+      color: var(--white);
+      text-decoration: underline;
+      font-weight: 600;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 24px;
+      border-bottom: 1px solid var(--gray-200);
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .logo {
+      width: 40px;
+      height: 40px;
+      background: var(--orange);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      color: var(--white);
+      font-size: 16px;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+      border: none;
+      transition: all 0.15s ease;
+      text-decoration: none;
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--gray-200);
+      color: var(--gray-900);
+    }
+
+    .btn-outline:hover { background: var(--gray-100); }
+
+    .btn-primary {
+      background: var(--orange);
+      color: var(--black);
+    }
+
+    .btn-primary:hover {
+      background: var(--orange-dark);
+      color: var(--white);
+    }
+
+    .btn-dark {
+      background: var(--black);
+      color: var(--white);
+    }
+
+    .btn-dark:hover { background: #222; }
+
+    .hero {
+      text-align: center;
+      padding: 64px 24px 48px;
+      background: linear-gradient(180deg, #fff7ed 0%, #ffffff 70%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        135deg,
+        transparent,
+        transparent 18px,
+        rgba(245, 158, 11, 0.06) 18px,
+        rgba(245, 158, 11, 0.06) 19px
+      );
+      pointer-events: none;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.2rem, 5vw, 3.4rem);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      max-width: 720px;
+      margin: 0 auto 16px;
+      position: relative;
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      color: var(--gray-700);
+      max-width: 540px;
+      margin: 0 auto 28px;
+      position: relative;
+    }
+
+    .hero-ctas {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+      position: relative;
+    }
+
+    .main {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px 80px;
+      display: grid;
+      grid-template-columns: 1fr 380px;
+      gap: 40px;
+      align-items: start;
+    }
+
+    @media (max-width: 900px) {
+      .main { grid-template-columns: 1fr; }
+    }
+
+    .membership-card {
+      background: var(--white);
+      border: 1px solid var(--gray-200);
+      border-radius: 16px;
+      padding: 28px;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.04);
+    }
+
+    .membership-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 20px;
+    }
+
+    .membership-label {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      color: var(--gray-500);
+      text-transform: uppercase;
+    }
+
+    .membership-title {
+      font-size: 1.6rem;
+      font-weight: 800;
+      margin-top: 4px;
+    }
+
+    .membership-price {
+      font-size: 1rem;
+      color: var(--gray-500);
+      margin-top: 2px;
+    }
+
+    .badge {
+      background: #d1fae5;
+      color: #065f46;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .steps {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .step {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 14px;
+    }
+
+    .step-icon {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--green);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      flex-shrink: 0;
+    }
+
+    .step-icon.pending { background: var(--orange); }
+
+    .features h2 {
+      font-size: 1.4rem;
+      font-weight: 800;
+      margin-bottom: 20px;
+    }
+
+    .feature-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .feature {
+      display: grid;
+      grid-template-columns: 90px 1fr;
+      gap: 16px;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--gray-200);
+      font-size: 15px;
+    }
+
+    .feature:last-of-type { border-bottom: none; }
+
+    .feature-tag {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--gray-500);
+      text-transform: uppercase;
+      padding-top: 2px;
+    }
+
+    .feature-tag.price-lock { color: var(--orange-dark); }
+
+    .extra-notes {
+      margin-top: 24px;
+      font-size: 14px;
+      color: var(--gray-700);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .order-card {
+      background: var(--white);
+      border: 1px solid var(--gray-200);
+      border-radius: 16px;
+      padding: 28px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.06);
+      position: sticky;
+      top: 24px;
+    }
+
+    .order-card h3 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      margin-bottom: 20px;
+    }
+
+    .due-today {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 4px;
+    }
+
+    .due-today .amount {
+      font-size: 1.75rem;
+      font-weight: 800;
+      line-height: 1;
+    }
+
+    .renew-note {
+      font-size: 13px;
+      color: var(--gray-500);
+    }
+
+    .form-group { margin-bottom: 16px; }
+
+    .form-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid var(--gray-200);
+      border-radius: 10px;
+      font-size: 15px;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+
+    .form-group input:focus { border-color: var(--orange); }
+
+    .order-card .btn-primary {
+      width: 100%;
+      padding: 14px;
+      font-size: 15px;
+      margin-bottom: 12px;
+    }
+
+    .form-note {
+      font-size: 12px;
+      color: var(--gray-500);
+      text-align: center;
+      line-height: 1.4;
+    }
+
+    .secure {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--gray-500);
+      margin-top: 10px;
+    }
+
+    .video-section { margin: 40px 0 32px; }
+
+    .video-placeholder {
+      background: #0f172a;
+      border-radius: 16px;
+      aspect-ratio: 16/9;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .video-placeholder h3 {
+      font-size: 1.5rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .video-placeholder p {
+      font-size: 14px;
+      opacity: 0.7;
+      margin-bottom: 20px;
+    }
+
+    .play-btn {
+      width: 64px;
+      height: 64px;
+      background: #ff0000;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .play-btn::after {
+      content: "";
+      width: 0;
+      height: 0;
+      border-left: 18px solid white;
+      border-top: 11px solid transparent;
+      border-bottom: 11px solid transparent;
+      margin-left: 4px;
+    }
+
+    .countdown-section {
+      background: var(--black);
+      color: var(--white);
+      text-align: center;
+      padding: 64px 24px;
+    }
+
+    .countdown-timer {
+      font-size: clamp(2.5rem, 8vw, 4.5rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+    }
+
+    .countdown-timer span { color: var(--orange); }
+
+    .countdown-section p {
+      color: #9ca3af;
+      margin-bottom: 24px;
+      font-size: 15px;
+    }
+
+    .countdown-section .btn {
+      background: var(--white);
+      color: var(--black);
+    }
+
+    .countdown-section .btn:hover { background: var(--gray-100); }
+
+    footer {
+      text-align: center;
+      padding: 24px;
+      font-size: 13px;
+      color: var(--gray-500);
+      background: var(--black);
+      border-top: 1px solid #222;
+    }
+
+    footer a {
+      color: var(--orange);
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="urgency-bar">
+    <span class="timer" id="top-timer">2d 10h 28m 12s</span>
+    <span>This offer ends Friday, Jan 1 at 4:59 AM.</span>
+    <a href="#order">Claim it</a>
+  </div>
+
+  <header>
+    <div class="logo">IL</div>
+    <div class="header-actions">
+      <a href="#" class="btn btn-outline">Sign in</a>
+      <a href="#order" class="btn btn-dark">Claim offer</a>
+    </div>
+  </header>
+
+  <section class="hero">
+    <h1>Lock $59/mo Before Jan 1: Unlimited Motivated-Seller Leads</h1>
+    <p>Club Unlimited goes to $69/mo on Jan 1. Join by Dec 31 and keep $59/mo as long as you stay active.</p>
+    <div class="hero-ctas">
+      <a href="#order" class="btn btn-primary">Claim the offer →</a>
+      <a href="#video" class="btn btn-outline">▶ Watch the video</a>
+    </div>
+  </section>
+
+  <div class="main">
+    <div>
+      <div class="membership-card">
+        <div class="membership-header">
+          <div>
+            <div class="membership-label">Membership</div>
+            <div class="membership-title">Club Unlimited</div>
+            <div class="membership-price">$59/month</div>
+          </div>
+          <span class="badge">Active</span>
+        </div>
+
+        <div class="steps">
+          <div class="step">
+            <div class="step-icon">✓</div>
+            <span>Your account is created</span>
+          </div>
+          <div class="step">
+            <div class="step-icon">✓</div>
+            <span>Club Unlimited membership started</span>
+          </div>
+          <div class="step">
+            <div class="step-icon pending">○</div>
+            <span>Ready to buy leads</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="video-section" id="video">
+        <div class="video-placeholder">
+          <h3>Get Unlimited Seller Leads</h3>
+          <p>From real inbound Facebook traffic</p>
+          <div class="play-btn"></div>
+        </div>
+      </div>
+
+      <div class="features">
+        <h2>Everything that comes with it</h2>
+        <div class="feature-list">
+          <div class="feature">
+            <div class="feature-tag price-lock">Price Lock</div>
+            <div>Join by Dec 31 to lock $59/mo before Unlimited goes to $69/mo on Jan 1</div>
+          </div>
+          <div class="feature">
+            <div class="feature-tag">Included</div>
+            <div>100% inbound sellers from our own Facebook ads</div>
+          </div>
+          <div class="feature">
+            <div class="feature-tag">Included</div>
+            <div>Not scraped lists or cold data</div>
+          </div>
+          <div class="feature">
+            <div class="feature-tag">Included</div>
+            <div>Asking-price discounts (sellers asking 10%+ below estimate) are highlighted for you</div>
+          </div>
+          <div class="feature">
+            <div class="feature-tag">Included</div>
+            <div>New leads added to your dashboard as they come in</div>
+          </div>
+          <div class="feature">
+            <div class="feature-tag">Included</div>
+            <div>Cancel anytime from your account</div>
+          </div>
+        </div>
+
+        <div class="extra-notes">
+          <p>You keep $59/mo as long as you stay active. If you cancel, you rejoin at the current price.</p>
+          <p>Built for wholesalers and investors who'd rather talk to motivated sellers than dial through cold lists.</p>
+          <p>Leads are non-exclusive. Want leads only you get? Exclusive Marketplace leads are available inside your account.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="order-card" id="order">
+      <h3>Your order</h3>
+      
+      <div class="due-today">
+        <div>
+          <div style="font-weight:600; margin-bottom:2px;">Club Unlimited</div>
+          <div style="font-size:13px; color:var(--gray-500);">$59/month · Cancel anytime</div>
+        </div>
+        <span class="amount">$59</span>
+      </div>
+      <p class="renew-note" style="margin-top:8px; margin-bottom:20px;">Due today. Renews at $59/mo as long as you stay active.</p>
+
+      <form id="checkout-form">
+        <div class="form-group">
+          <label for="email">Email address</label>
+          <input type="email" id="email" name="email" placeholder="you@example.com" required autocomplete="email" />
+        </div>
+
+        <div class="form-group">
+          <label for="name">Full name</label>
+          <input type="text" id="name" name="name" placeholder="Jane Smith" required autocomplete="name" />
+        </div>
+
+        <button type="submit" class="btn btn-primary" id="submit-btn">
+          Continue to payment →
+        </button>
+      </form>
+
+      <p class="form-note">Already a customer? <a href="#" style="color:var(--orange-dark);">Sign in</a> so this goes on your account.</p>
+      <div class="secure">
+        🔒 Secure payment powered by Stripe
+      </div>
+      <p id="form-error" style="display:none; color:#dc2626; font-size:13px; margin-top:12px; text-align:center;"></p>
+    </div>
+  </div>
+
+  <section class="countdown-section">
+    <div class="countdown-timer" id="bottom-timer">2<span>d</span> 10<span>:</span>28<span>:</span>12</div>
+    <p>Left to claim this offer. After Friday, Jan 1 at 4:59 AM, this page closes.</p>
+    <a href="#order" class="btn">Claim it now →</a>
+  </section>
+
+  <footer>
+    Powered by your brand · Demo landing page
+  </footer>
+
+  <script>
   const endDate = new Date('2027-01-01T04:59:00').getTime();
 
   function updateTimers() {
@@ -63,4 +682,14 @@
       submitBtn.textContent = 'Continue to payment →';
     }
   });
-</script>
+  </script>
+      } catch (err) {
+        errorEl.textContent = err.message || 'Unable to start checkout. Please try again.';
+        errorEl.style.display = 'block';
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Continue to payment →';
+      }
+    });
+  </script>
+</body>
+</html>
